@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6 - JavaScript vs WebAssembly</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 950px; margin: 30px auto; padding: 0 16px; line-height: 1.5; }
+    h1 { margin-bottom: 6px; }
+    .note { color: #555; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 18px 0; }
+    button { padding: 9px 14px; margin: 6px 6px 6px 0; cursor: pointer; }
+    input { margin: 8px 0; }
+    img { max-width: 100%; max-height: 280px; display: block; margin: 10px 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+    #status { white-space: pre-wrap; }
+    .images { display: flex; gap: 20px; flex-wrap: wrap; }
+    .images div { flex: 1; min-width: 260px; }
+    canvas { max-width: 100%; height: auto; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Lab 6: JavaScript vs WebAssembly</h1>
+  <p>Grayscale image processing benchmark</p>
+  <p class="note">The same grayscale operation is implemented in JavaScript and C compiled to WebAssembly.</p>
+
+  <section>
+    <h2>Image test</h2>
+    <p>Choose an image to compare the visual output of both implementations.</p>
+    <input type="file" id="imageFile" accept="image/*">
+    <div>
+      <button id="processJS">Process with JavaScript</button>
+      <button id="processWasm">Process with WebAssembly</button>
+    </div>
+    <p id="imageStatus" class="note">Choose an image to begin.</p>
+    <div class="images">
+      <div><strong>Original image</strong><canvas id="originalCanvas"></canvas></div>
+      <div><strong>Grayscale output</strong><canvas id="outputCanvas"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Performance benchmark</h2>
+    <p>The benchmark uses generated RGBA pixel data at four image sizes. It performs warm-up runs and then records 15 measurements for each method and size.</p>
+    <button id="runBenchmark">Run benchmark</button>
+    <button id="downloadCSV" disabled>Download results.csv</button>
+    <p id="status">Loading WebAssembly module...</p>
+    <div id="results"></div>
+  </section>
+
+  <script src="client.js"></script>
+</body>
+</html>

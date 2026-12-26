@@ -1,0 +1,5 @@
+localhost {
+    bind 127.0.0.1 ::1
+    root * .
+    file_server
+}

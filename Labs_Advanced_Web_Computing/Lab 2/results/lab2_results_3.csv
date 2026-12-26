@@ -1,0 +1,4 @@
+method,updates,avg_age_ms,payload_bytes,network_bytes,requests,connections
+REST,10,394.1,1062,4.0 KB,18,not measured
+SSE,10,0.9,590,1.0 KB,1,1
+WebSocket,10,1,590,not recorded,1,1

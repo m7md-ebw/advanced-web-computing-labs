@@ -1,0 +1,10 @@
+mode,network_condition,run,observation_type,requests,fresh_successes,failures,retries,fallbacks,average_time_ms
+Plain requests,Offline,1,Primary,20,0,20,0,0,4.08
+Plain requests,Offline,2,Repeat,20,0,20,0,0,4.04
+Plain requests,Offline,3,Repeat,20,0,20,0,0,4.09
+Plain requests,Offline,4,Repeat,20,0,20,0,0,3.9
+Plain requests,Offline,5,Repeat,20,0,20,0,0,4.01
+Plain requests,Offline,6,Repeat,20,0,20,0,0,3.97
+Plain requests,Offline,7,Repeat,20,0,20,0,0,4.13
+Timeout + retries + fallback,Offline,1,Primary,20,0,20,60,0,188.71
+Timeout + retries + fallback,Offline,2,Repeat,20,0,20,60,0,185.55

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Monitoring Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="eyebrow">MONITORING</div>
+      <h1>Web Dashboard</h1>
+    </div>
+    <div class="live"><span id="connectionDot"></span><span id="connectionText">Connecting…</span></div>
+  </header>
+
+  <section class="toolbar panel">
+    <div><label for="transport">Update method</label><select id="transport"><option value="ws">WebSocket</option><option value="sse">Server-Sent Events</option><option value="rest">REST polling</option></select></div>
+    <div><label for="assetSource">Asset source</label><select id="assetSource"><option value="local">Local origin</option><option value="cdn">jsDelivr CDN</option></select></div>
+    <div class="actions"><button id="reconnect">Reconnect</button><button class="danger" id="failureBtn">Simulate failure</button></div>
+  </section>
+
+  <section class="metrics">
+    <article class="metric panel"><span>CPU temperature</span><strong id="temperature">--</strong><small>°C</small></article>
+    <article class="metric panel"><span>CPU usage</span><strong id="load">--</strong><small>%</small></article>
+    <article class="metric panel"><span>Memory usage</span><strong id="memory">--</strong><small>%</small></article>
+    <article class="metric panel"><span>Update delay</span><strong id="latency">--</strong><small>ms</small></article>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <div class="section-head"><h2>Live activity</h2><span class="tag" id="transportTag">WEBSOCKET</span></div>
+      <div class="chart-wrap"><canvas id="chart" width="900" height="260"></canvas></div>
+      <div class="substats"><span>Last update <b id="lastUpdate">—</b></span><span>Updates <b id="updates">0</b></span><span>Retries <b id="retries">0</b></span><span>Fallbacks <b id="fallbacks">0</b></span></div>
+    </article>
+    <article class="panel">
+      <div class="section-head"><h2>Resilience</h2></div>
+      <div class="status-box" id="fallbackBox">No failure simulated.</div>
+      <div class="mini-grid">
+        <div><small>Request failures</small><b id="failures">0</b></div>
+        <div><small>Successful refreshes</small><b id="successes">0</b></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <div class="section-head"><h2>Image processing</h2></div>
+      <input id="imageFile" type="file" accept="image/*">
+      <div class="button-row"><button id="jsProcess">JavaScript</button><button id="wasmProcess">WebAssembly</button></div>
+      <p class="hint" id="imageStatus">Choose an image.</p>
+      <div class="canvases"><div><small>Original</small><canvas id="originalCanvas"></canvas></div><div><small>Grayscale</small><canvas id="outputCanvas"></canvas></div></div>
+    </article>
+    <article class="panel">
+      <div class="section-head"><h2>Session measurements</h2></div>
+      <div class="measure-list">
+        <div><span>Average update delay</span><b id="avgLatency">—</b></div>
+        <div><span>Image processing</span><b id="imageTime">—</b></div>
+        <div><span>JavaScript heap</span><b id="heap">Not available</b></div>
+        <div><span>Asset source</span><b id="assetLoaded">Local origin</b></div>
+      </div>
+      <button id="downloadEval" class="secondary">Export measurements CSV</button>
+    </article>
+  </section>
+  <footer><span>Web Monitoring Dashboard</span><span>Live system metrics</span></footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

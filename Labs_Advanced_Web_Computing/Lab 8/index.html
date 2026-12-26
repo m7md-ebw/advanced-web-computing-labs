@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lab 8: Timeouts, Retries, and Fallback</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 950px; margin: 30px auto; padding: 0 18px; color: #222; }
+    button { padding: 10px 14px; margin: 4px; cursor: pointer; }
+    table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+    th, td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+    th { background: #eee; }
+    #status { margin-top: 15px; white-space: pre-wrap; }
+  #fallback { margin-top: 12px; padding: 10px; border: 1px solid #aaa; background: #f7f7f7; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lab 8: Timeouts, Retries, and Fallback</h1>
+  <p>The server fails about 30% of requests. Run both tests with 20 requests each.</p>
+  <button id="plainButton">Run 20 plain requests</button>
+  <button id="protectedButton">Run 20 protected requests</button>
+  <button id="clearButton">Clear results</button>
+  <div id="status">Ready.</div>
+  <h2>Fallback result</h2>
+  <div id="fallback">No saved result yet.</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Test</th>
+        <th>Requests</th>
+        <th>Fresh successes</th>
+        <th>Failures</th>
+        <th>Retries</th>
+        <th>Fallbacks</th>
+        <th>Average time (ms)</th>
+      </tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+  <script src="client.js"></script>
+</body>
+</html>

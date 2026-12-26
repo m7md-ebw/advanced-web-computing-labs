@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 30px auto; padding: 0 16px; }
+    button { margin: 4px; padding: 8px 12px; }
+    #log { background: #f3f3f3; border: 1px solid #ccc; min-height: 220px; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lab 2: Communication Methods</h1>
+
+  <button id="pollButton">REST polling</button>
+  <button id="sseButton">SSE</button>
+  <button id="wsButton">WebSocket</button>
+  <button id="downloadButton">Download CSV</button>
+  <button id="clearButton">Clear results</button>
+
+  <p id="savedResults">No results saved.</p>
+
+  <h2>Results</h2>
+  <pre id="log">Ready.</pre>
+
+  <script src="client.js"></script>
+</body>
+</html>

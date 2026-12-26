@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 CDN and Single Origin Test</title>
+</head>
+<body>
+  <h1>Lab 3: CDN and Single Origin Test</h1>
+  <p id="source">Loading source...</p>
+  <p id="status">Loading Lodash...</p>
+  <p id="version"></p>
+  <p id="timing"></p>
+  <p>Use the browser Network tab to record the request duration. This page only confirms that the selected Lodash file loads.</p>
+
+  <script>
+    const sources = {
+      origin: 'https://m7mdy.pythonanywhere.com/lab3/lodash.min.js',
+      cdn: 'https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js'
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const selected = params.get('source') === 'cdn' ? 'cdn' : 'origin';
+    const url = sources[selected];
+    const start = performance.now();
+
+    document.getElementById('source').textContent = 'Source: ' + selected;
+
+    const script = document.createElement('script');
+    script.src = url;
+    script.onload = () => {
+      const elapsed = (performance.now() - start).toFixed(2);
+      document.getElementById('status').textContent = 'Lodash loaded: true';
+      document.getElementById('version').textContent = 'Lodash version: ' + (_.VERSION || '4.17.21');
+      document.getElementById('timing').textContent = 'Page timing for the script: ' + elapsed + ' ms';
+    };
+    script.onerror = () => {
+      document.getElementById('status').textContent = 'Lodash loaded: false';
+      document.getElementById('timing').textContent = 'The script could not be loaded.';
+    };
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>
